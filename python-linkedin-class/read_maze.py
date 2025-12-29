@@ -7,13 +7,11 @@ def read_maze(file_name):
     """
     reads a maze stored in a text file and returns a 2d list
     containing the maze representation
-    :param file_name:
-    :return:
     """
 
     try:
         with open(file_name) as f:
-            maze = [[char for char in line.strip("\n")] for line in f]
+            maze = [[char for char in line.rstrip("\r\n")] for line in f]
             num_cols_top_row = len(maze[0])
             for row in maze:
                 if len(row) != num_cols_top_row:
@@ -27,6 +25,12 @@ def read_maze(file_name):
 
 
 if __name__ == "__main__":
+    maze = read_maze("mazes/modest_maze.txt")
+    for row in maze:
+        print(row)
+
+    print("\n---------------------\n")
+
     maze = read_maze("mazes/challenge_maze.txt")
     for row in maze:
         print(row)
