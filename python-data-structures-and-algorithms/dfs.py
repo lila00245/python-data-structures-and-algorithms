@@ -17,8 +17,6 @@ def dfs(maze, start, goal):
 
     # repeat until stack is empty
     while not stack.is_empty():
-        
-        # pop stack
         current = stack.pop()
 
         # is this the goal? if yes, we are done
